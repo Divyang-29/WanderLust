@@ -1,0 +1,107 @@
+<% layout("/layouts/boilerplate")%>
+<html lang="en">
+<body>
+  
+  <form action="/listings/<%= listing._id %>?_method=PUT" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
+    <div class="row">
+      <div class="col-8 offset-2">
+        <br>
+        <h2>Edit Listing</h2>
+
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input 
+            type="text" 
+            name="listing[title]" 
+            placeholder="Add a catchy title" 
+            value="<%= listing.title %>" 
+            class="form-control"
+            required>
+          <div class="invalid-feedback">Please provide a title for your listing.</div>
+        </div>
+      
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea 
+            name="listing[description]" 
+            placeholder="Enter description" 
+            class="form-control"
+            required><%= listing.description %></textarea>
+          <div class="invalid-feedback">Description cannot be empty.</div>
+        </div>
+
+        <div class="mb-3">
+          <p>Original Listing Image</p>
+          <img src="<%= OriginalImageUrl %>">
+        </div>
+        <div class="mb-3">
+          <label for="image" class="form-label">Uplode your Image</label>
+          <input 
+            type="file" 
+            name="listing[image]" 
+            class="form-control">
+          <div class="invalid-feedback">Please enter a valid image URL.</div>
+        </div>
+
+        <div class="row">
+          <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input 
+              type="number" 
+              name="listing[price]" 
+              placeholder="1200" 
+              value="<%= listing.price %>" 
+              class="form-control"
+              required>
+            <div class="invalid-feedback">Price must be provided and greater than 0.</div>
+          </div>
+
+          <div class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+            <input 
+              type="text" 
+              name="listing[country]" 
+              placeholder="India" 
+              value="<%= listing.country %>" 
+              class="form-control"
+              required>
+            <div class="invalid-feedback">Country name is required.</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="location" class="form-label">Location</label>
+          <input 
+            type="text" 
+            name="listing[location]" 
+            placeholder="Jaipur, Rajasthan" 
+            value="<%= listing.location %>" 
+            class="form-control"
+            required>
+          <div class="invalid-feedback">Please provide the location.</div>
+        </div>
+        <br><br>
+        <button type="submit" class="btn btn-dark add-btn">Update</button>
+        <br><br>
+      </div>
+    </div>
+  </form>
+
+  <script>
+    // Bootstrap client-side validation
+    (() => {
+      'use strict'
+      const forms = document.querySelectorAll('.needs-validation')
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+  </script>
+</body>
+</html>
